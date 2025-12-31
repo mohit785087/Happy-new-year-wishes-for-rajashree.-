@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Cutiepie Rajashree</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Grand+Hotel&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body { 
+            margin: 0; background-color: #0b0214; font-family: 'Fredoka', sans-serif;
+            overflow: hidden; color: white; display: flex; justify-content: center; 
+            align-items: center; height: 100vh; touch-action: none; 
+            position: relative;
+        }
+
+        /* তারার এনিমেশন */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite ease-in-out;
+            pointer-events: none;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .screen { 
+            position: absolute; width: 100%; height: 100%; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s ease-out; 
+            text-align: center; opacity: 1; transform: scale(1); z-index: 5;
+        }
+        .hidden { opacity: 0; transform: scale(0.95); pointer-events: none; }
+
+        .glass-box { background: rgba(255, 255, 255, 0.05); padding: 40px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.1); width: 80%; max-width: 300px; backdrop-filter: blur(10px); }
+        .heart-circle { 
+            width: 120px; height: 120px; border-radius: 50%; border: 4px solid #1e0a3d; 
+            margin: 25px auto; position: relative; cursor: pointer; display: flex; 
+            justify-content: center; align-items: center; font-size: 50px;
+            box-shadow: 0 0 15px rgba(255, 77, 148, 0.2);
+            animation: pulse-glow 1.5s infinite ease-in-out;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(255, 77, 148, 0.3); transform: scale(1); }
+            50% { box-shadow: 0 0 30px rgba(255, 77, 148, 0.6), 0 0 10px rgba(255, 255, 255, 0.2); transform: scale(1.02); }
+        }
+        .progress-svg { position: absolute; transform: rotate(-90deg); top: -4px; left: -4px; filter: drop-shadow(0 0 8px #ff4d94); }
+        .progress-circle { fill: none; stroke: #ff4d94; stroke-width: 5; stroke-dasharray: 364; stroke-dashoffset: 364; stroke-linecap: round; transition: stroke-dashoffset 0.1s linear; }
+
+        .card-area { position: relative; width: 320px; height: 400px; display: flex; justify-content: center; align-items: center; }
+        .card { 
+            position: absolute; width: 110px; height: 140px; border-radius: 12px; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            font-weight: bold; cursor: grab; box-shadow: 0 10px 20px rgba(0,0,0,0.5); 
+            touch-action: none; z-index: 100; border: 2px solid rgba(255,255,255,0.8); transform: scale(0);
+            left: 50%; top: 50%; margin-left: -55px; margin-top: -70px;
+        }
+        
+        .active-cards #c1 { animation: pop1 0.4s forwards 0.2s; }
+        .active-cards #c2 { animation: pop2 0.4s forwards 0.3s; }
+        .active-cards #c3 { animation: pop3 0.4s forwards 0.4s; }
+        .active-cards #c4 { animation: pop4 0.4s forwards 0.5s; }
+
+        @keyframes pop1 { 0% { transform: scale(0)rotate(-0deg); top: 50%; left: 50%; } 100% { transform: scale(1) rotate(-3deg); top: 45%; left: 60%; } }
+        @keyframes pop2 { 0% { transform: scale(0)rotate(-0deg); top: 50%; left: 50%; } 100% { transform: scale(1) rotate(5deg); top: 35%; left: 45%; } }
+        @keyframes pop3 { 0% { transform: scale(0)rotate(-0deg); top: 50%; left: 50%; } 100% { transform: scale(1) rotate(-8deg); top: 60%; left: 50%; } }
+        @keyframes pop4 { 0% { transform: scale(0)rotate(-0deg); top: 50%; left: 50%; } 100% { transform: scale(1) rotate(8deg); top: 50%; left: 30%; } }
+        
+        .gift-btn { font-size: 70px; cursor: pointer; animation: bounce 1.5s infinite; z-index: 10; background: #ff4d94; padding: 15px; border-radius: 20px; border: none; outline: none; }
+
+        .photo-frame { 
+            width: 260px; height: 340px; 
+            background: #808080; border: 12px solid #808080; 
+            border-bottom: 60px solid #808080; box-shadow: 0 15px 40px rgba(0,0,0,0.6); cursor: pointer; 
+        }
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+
+        .card-wrapper { position: relative; width: 320px; height: 440px; perspective: 1500px; cursor: pointer; }
+        .main-card { position: absolute; width: 100%; height: 100%; background: #fffcf5; border-radius: 20px; display: flex; flex-direction: column; padding: 30px 20px; box-sizing: border-box; color: #333; box-shadow: inset 0 0 100px rgba(0,0,0,0.05), 0 10px 30px rgba(0,0,0,0.2); text-align: left; }
+        .cover { position: absolute; top: 0; width: 50%; height: 100%; background: #9b59b6; transition: 1.2s cubic-bezier(0.4, 0, 0.2, 1); z-index: 5; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .cover-left { left: 0; border-radius: 20px 0 0 20px; transform-origin: left; border-right: 1px solid rgba(0,0,0,0.1); }
+        .cover-right { right: 0; border-radius: 0 20px 20px 0; transform-origin: right; border-left: 1px solid rgba(0,0,0,0.1); }
+        .open .cover-left { transform: rotateY(-140deg); }
+        .open .cover-right { transform: rotateY(140deg); }
+        .cover-text { color: white; font-weight: bold; width: 200px; text-align: center; font-size: 20px; white-space: nowrap; }
+
+        .card-body { font-size: 11px; line-height: 1.6; color: #444; margin-bottom: 15px; }
+        .card-title { font-family: 'Grand Hotel', cursive; color: #ff4d94; font-size: 24px; margin: 0 0 10px 0; text-align: center; }
+        .card-footer { font-family: 'Grand Hotel', cursive; color: #ff4d94; font-size: 24px; text-align: center; margin-top: -2px; }
+        .restart-btn { background: #ff4d94; color: white; border: none; padding: 12px; border-radius: 12px; cursor: pointer; font-family: 'Fredoka', sans-serif; font-weight: 600; margin-top: 55px; width: 100%; }
+
+        @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    </style>
+</head>
+<body>
+
+    <div id="s1" class="screen">
+        <div class="glass-box">
+            <h2 style="color: #ff99cc;">A little surprise for you</h2>
+            <h4 style="color: #ff99cc;">Before this year begins</h4>
+            <div class="heart-circle" id="heartBtn">💝
+                <svg width="128" height="128" class="progress-svg"><circle class="progress-circle" id="circle" cx="64" cy="64" r="58"></circle></svg>
+            </div>
+            <p style="color: #ff77cc;"><small>TAP AND HOLD</small></p>
+        </div>
+    </div>
+
+    <div id="s2" class="screen hidden">
+        <h2 style="margin-bottom: 20px;">Move these distractions away!</h2>
+        <div class="card-area" id="cardArea">
+            <button class="gift-btn" onclick="fireConfetti(); next(2, 3)">🎁</button>
+            <div class="card" style="background:#ffcc00;" id="c1"><span>💼</span>Work</div>
+            <div class="card" style="background:#ff4d4d;" id="c2"><span>✈️</span>Distance</div>
+            <div class="card" style="background:#3399ff;" id="c3"><span>☁️</span>Bad Days</div>
+            <div class="card" style="background:#9b59b6;" id="c4"><span>🧠</span>Stress</div>
+        </div>
+        <p style="margin-top: 20px; color: #ff99cc;"><small>Drag cards to see the gift</small></p>
+    </div>
+
+    <div id="s3" class="screen hidden">
+        <div style="background: linear-gradient(135deg, #FAE965, #F4B447); 
+                    padding: 40px 20px; border-radius: 20px; color: #201300; cursor: pointer; 
+                    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4); 
+                    border: 6px double rgba(255, 255, 255, 0.8); width: 80%; max-width: 300px;" 
+             onclick="fireConfetti(); next(3, 4)">
+            <p style="font-weight: bold; margin-bottom: 10px;">🎫 GOLDEN TICKET</p>
+            <h2 style="font-family: 'Fredoka', sans-serif; font-size: 22px;">💞 Unlimited Love & Smiles😄</h2>
+            <h3 style="color: rgba(32, 19, 0, 0.2); margin: 20px 0;">---------------------------------------</h3>
+            <h4 style="margin-bottom: 20px;"> Valid For every day on 2026!</h4>
+            <h3 style="color: rgba(32, 19, 0, 0.2); margin: 20px 0;">---------------------------------------</h3>
+            <p style="background: rgba(0,0,0,0.1); display: inline-block; padding: 8px 20px; border-radius: 20px; font-weight: bold; border: 1px solid rgba(0,0,0,0.2);">TAP TO CLAIM</p>
+        </div>
+    </div>
+
+    <div id="s4" class="screen hidden">
+        <div class="photo-frame" onclick="changePhoto()">
+            <img id="sliderImg" src="Favourite person (1).jpg" alt="Moment" onerror="this.src='https://via.placeholder.com/260x340?text=Photo+Missing'">
+        </div>
+        <p><small>Tap photo to continue</small></p>
+    </div>
+
+
+     <div id="s5" class="screen hidden">
+        <h1 style="color: #ff99cc; margin-bottom: 20px;">For Cutiepie 🥰</h1>
+        <div class="card-wrapper" onclick="this.classList.toggle('open')">
+            <div class="cover cover-left"><div class="cover-text">HAPPY NEW</div></div>
+            <div class="cover cover-right"><div class="cover-text">YEAR 2026</div></div>
+            <div class="main-card">
+                <h1 class="card-title">Happy New Year Rajashree!✨</h1>
+                <div class="card-body">
+                    <p>🎀 Dear Rajashree,</p>
+                    <p>I hope this year brings you calm 🌅mornings,🌃peaceful nights, and 🤏🏻little moments that make you smile without any reason.😄</p>
+                    <p>No matter what this year holds for you, I hope you always feel supported, valued, and understood.🙌🏻</p>
+                    <p>May every challenge turn into strength.💪🏻</p> 
+                    <p>On every quiet day, you will remember that you are very special to me. ❤️</p>
+                    <p>Wish you Happy New year 🥳🎉</p>
+                    <p style="text-align: right; font-weight: bold; color: #ff4d94; margin-top: 10px;">- Mohit</p>
+                </div>
+                <div class="card-footer">I'll always be by your side 💖</div>
+                <button class="restart-btn" onclick="location.reload()">Restart the Magic</button>
+            </div>
+        </div>
+        <p style="margin-top: 30px;"><small>Tap the card to open it</small></p>
+    </div>
+    
+
+    <script>
+        function createStars() {
+            const body = document.body;
+            for (let i = 0; i < 80; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 3 + 'px';
+                star.style.width = size;
+                star.style.height = size;
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+                body.appendChild(star);
+            }
+        }
+        createStars();
+
+        let progress = 0, interval;
+        const circle = document.getElementById('circle'), heartBtn = document.getElementById('heartBtn');
+        const photos = ["Favourite person (1).jpg", "https://via.placeholder.com/260x340?text=Happy+2026"];
+        let currentPhotoIdx = 0;
+
+        function fireConfetti() { confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } }); }
+
+        function startHold(e) {
+            e.preventDefault();
+            interval = setInterval(() => {
+                progress += 2;
+                circle.style.strokeDashoffset = 364 - (364 * progress / 100);
+                if (progress >= 100) { 
+                    clearInterval(interval); 
+                    next(1, 2); 
+                    setTimeout(() => { document.getElementById('s2').classList.add('active-cards'); }, 500);
+                }
+            }, 30);
+        }
+        function endHold() { clearInterval(interval); progress = 0; circle.style.strokeDashoffset = 364; }
+
+        heartBtn.onmousedown = heartBtn.ontouchstart = startHold;
+        window.onmouseup = window.ontouchend = endHold;
+
+        function next(curr, nxt) {
+            document.getElementById('s' + curr).classList.add('hidden');
+            document.getElementById('s' + nxt).classList.remove('hidden');
+        }
+
+        function changePhoto() {
+            currentPhotoIdx++;
+            if(currentPhotoIdx < photos.length) {
+                document.getElementById('sliderImg').style.opacity = 0;
+                setTimeout(() => {
+                    document.getElementById('sliderImg').src = photos[currentPhotoIdx];
+                    document.getElementById('sliderImg').style.opacity = 1;
+                }, 300);
+            } else { next(4, 5); }
+        }
+
+        function makeDraggable(el) {
+            let active = false;
+            let currentX, currentY, initialX, initialY;
+            let xOffset = 0, yOffset = 0;
+
+            function dragStart(e) {
+                if (e.type === "touchstart") {
+                    initialX = e.touches[0].clientX - xOffset;
+                    initialY = e.touches[0].clientY - yOffset;
+                } else {
+                    initialX = e.clientX - xOffset;
+                    initialY = e.clientY - yOffset;
+                }
+                if (e.target === el || el.contains(e.target)) {
+                    active = true;
+                    el.style.animation = 'none';
+                    el.style.zIndex = 1000;
+                }
+            }
+
+            function dragEnd() {
+                initialX = currentX;
+                initialY = currentY;
+                active = false;
+            }
+
+            function drag(e) {
+                if (active) {
+                    e.preventDefault();
+                    if (e.type === "touchmove") {
+                        currentX = e.touches[0].clientX - initialX;
+                        currentY = e.touches[0].clientY - initialY;
+                    } else {
+                        currentX = e.clientX - initialX;
+                        currentY = e.clientY - initialY;
+                    }
+                    xOffset = currentX;
+                    yOffset = currentY;
+                    el.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+                }
+            }
+
+            el.addEventListener("mousedown", dragStart);
+            el.addEventListener("touchstart", dragStart, {passive: false});
+            window.addEventListener("mouseup", dragEnd);
+            window.addEventListener("touchend", dragEnd);
+            window.addEventListener("mousemove", drag);
+            window.addEventListener("touchmove", drag, {passive: false});
+        }
+        document.querySelectorAll('.card').forEach(makeDraggable);
+    </script>
+</body>
+</html>
